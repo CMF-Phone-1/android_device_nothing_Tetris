@@ -129,6 +129,7 @@ debug.sf.enable_hwc_vds=0
 debug.sf.enable_transaction_tracing=false
 debug.sf.late.app.duration=11600000
 debug.sf.late.sf.duration=12300000
+debug.sf.predict_hwc_composition_strategy=0
 debug.sf.set_binder_thread_rt=1
 debug.sf.use_phase_offsets_as_durations=1
 ro.hardware.gralloc=common
