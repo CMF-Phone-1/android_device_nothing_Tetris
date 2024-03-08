@@ -420,6 +420,11 @@ ro.vendor.pq.mtk_ultra_resolution_support=0
 ro.vendor.pq.mtk_video_transition=0
 ro.vendor.pref_scale_enable_cfg=1
 
+# Power
+vendor.powerhal.interaction.min=10
+vendor.powerhal.interaction.max=50
+vendor.powerhal.interaction.offset=0
+
 # Radio
 persist.dbg.volte_avail_ovr=1
 persist.dbg.vt_avail_ovr=1
