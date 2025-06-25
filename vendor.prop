@@ -28,6 +28,7 @@ ro.bluetooth.a2dp_offload.supported=true
 ro.bluetooth.leaudio_offload.supported=false
 ro.vendor.mtk_audio_tuning_tool_ver=V1
 ro.vendor.mtk_hifiaudio_support=1
+ro.audio.spatializer_enabled=true
 vendor.audio.powerhal.power.dl=true
 vendor.audio.powerhal.power.ul=true
 vendor.audio.usb.iems.period_us=5000
