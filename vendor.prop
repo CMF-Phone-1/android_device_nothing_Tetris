@@ -36,6 +36,7 @@ vendor.streamout.pcm.dump=0
 vendor.streamin.pcm.dump=0
 
 # Bluetooth
+bluetooth.device_id.vendor_id=0x0046
 bluetooth.device.default_name=CMF Phone 1
 bluetooth.profile.a2dp.source.enabled=true
 bluetooth.profile.asha.central.enabled=true
