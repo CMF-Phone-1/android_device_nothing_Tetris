@@ -147,7 +147,6 @@ PRODUCT_PACKAGES += \
     init_conninfra.rc \
     init.connectivity.common.rc \
     init.connectivity.rc \
-    init.modem.rc \
     init.mt6878.rc \
     init.mt6878.power.rc \
     init.mt6878.usb.rc \
