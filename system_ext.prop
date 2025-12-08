@@ -7,11 +7,6 @@ ro.camera.sound.forced=0
 # Camera
 ro.camera.notify_nfc=1
 
-# IMS
-persist.dbg.volte_avail_ovr=1
-persist.dbg.vt_avail_ovr=1
-persist.dbg.wfc_avail_ovr=1
-
 # Radio
 persist.radio.nt.modem.svn=24
 ro.vendor.mtk_gwsd_support=1
