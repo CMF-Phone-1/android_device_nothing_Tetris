@@ -261,6 +261,8 @@ PRODUCT_COPY_FILES += \
 include hardware/mediatek/configs/properties/vendor_logtag.mk
 
 # Radio
+$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
+
 ENABLE_VENDOR_RIL_SERVICE := true
 
 PRODUCT_PACKAGES += \
