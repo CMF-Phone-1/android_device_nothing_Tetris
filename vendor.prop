@@ -385,6 +385,8 @@ ro.vendor.nothing.feature.diff.device.Tetris=0x20000000002cf3b13f4d02258c401c0L
 # Picture Quality
 debug.mediatek.appgamepq_compress=1
 debug.mediatek.disp_decompress=1
+persist.vendor.sys.mtkaal.function=0
+persist.vendor.sys.pq.disp.aal.bypass=1
 persist.vendor.sys.pq.disp.ccorr.silky.brightness=0
 persist.vendor.sys.pq.disp.gamma.silky.brightness=0
 persist.vendor.sys.pq.disp_gamma_silky_brightness_by_hwc=0
