@@ -202,9 +202,6 @@
 # Mali node
 /dev/mali0                0666   system     graphics
 
-# Change ION driver permission
-/dev/ion                  0666   system     graphics
-
 # Change DMA_HEAP deice permission
 #     refs: /system/core/rootdir/uevent.rc
 #           /dev/dma_heap/system      0444   system     system
