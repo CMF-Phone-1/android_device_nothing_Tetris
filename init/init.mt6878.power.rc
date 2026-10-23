@@ -23,29 +23,37 @@ on init
 
     # UFS
     write /sys/devices/platform/soc/112b0000.ufshci/clkgate_enable 0
+    write /sys/devices/platform/soc/112b0000.ufshci/wb_on 0
+    write /sys/devices/platform/soc/112b0000.ufshci/enable_wb_buf_flush 0
+
+    # adjust PCP high level
+    write /proc/sys/vm/percpu_pagelist_high_fraction 430
+
+    # disable proactive compaction
+    write /proc/sys/vm/compaction_proactiveness 0
+    write /proc/sys/vm/swappiness 60
+
+    # memory reserve tuning
+    write /proc/sys/vm/min_free_kbytes 27386
+    write /proc/sys/vm/lowmem_reserve_ratio "0 0 0"
+
+    # disable khugepaged
+    write /sys/kernel/mm/transparent_hugepage/enabled "never"
 
     # Set teo as cpu idle governor
     write /sys/devices/system/cpu/cpuidle/current_governor teo
 
-    # update cpus for cpuset cgroup
-    write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/foreground/cpus 0-5
-    write /dev/cpuset/foreground_window/cpus 0-5
-    write /dev/cpuset/background/cpus 0-3
-    write /dev/cpuset/system-background/cpus 0-3
-    write /dev/cpuset/restricted/cpus 0-3
-    write /dev/cpuset/camera-daemon/cpus 0-7
+    # Boot time fs tuning
+    write /sys/block/sda/queue/scheduler mq-deadline
 
-    # sched
-    write /proc/sys/kernel/sched_migration_cost_ns 250000
-    write /proc/sys/kernel/sched_latency_ns 4000000
-    write /proc/sys/kernel/sched_min_granularity_ns 500000
-    write /proc/sys/kernel/sched_wakeup_granularity_ns 2000000
+    # zRAM
+    write /sys/block/zram0/comp_algorithm lz4
+    write /proc/sys/vm/page-cluster 0
+
+    # RT uclamp setting
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
 
 on charger
-    # UFS
-    write /sys/devices/platform/soc/112b0000.ufshci/clkgate_enable 1
-
     # Keep one LITTLE and one big
     write /sys/devices/system/cpu/cpu1/online 0
     write /sys/devices/system/cpu/cpu2/online 0
@@ -60,8 +68,11 @@ on charger
     write /dev/sys/fs/by-name/userdata/max_io_bytes 524288
     write /dev/sys/fs/by-name/userdata/min_hot_blocks 0
 
+    # Priority
+    write /dev/sys/fs/by-name/userdata/adjust_lock_priority 32
+    write /dev/sys/fs/by-name/userdata/critical_task_priority 100
+
     # Block
-    write /dev/sys/block/by-name/rootdisk/queue/iostats 1
     write /dev/sys/block/by-name/rootdisk/queue/nr_requests 128
     write /dev/sys/block/by-name/rootdisk/queue/rq_affinity 2
 
@@ -70,56 +81,13 @@ on post-fs
     setprop dalvik.vm.dex2oat-cpu-set 2,3,4,5
     setprop dalvik.vm.dex2oat-threads 4
 
-on post-fs-data
-    # multi-gen LRU
-    write /sys/kernel/mm/lru_gen/enabled y
-
-    # zram
-    write /sys/block/zram0/comp_algorithm lz4
-    write /sys/block/zram0/recomp_algorithm algo=zstd
-    chown root mmd /sys/block/zram0/recompress
-    chmod 0220 /sys/block/zram0/recompress
-    write /proc/sys/vm/page-cluster 0
-
-    # memory reserve tuning
-    write /proc/sys/vm/min_free_kbytes 27386
-    write /proc/sys/vm/lowmem_reserve_ratio "0 0 0"
-
-    # disable khugepaged
-    write /sys/kernel/mm/transparent_hugepage/enabled "never"
-
-    # Disable multiple kswapd threads
-    write /proc/sys/vm/kswapd_threads 1
-
-    # boot time fs tune
-    write /sys/block/mmcblk0/queue/iostats 0
-    write /sys/block/mmcblk0/queue/nr_requests 256
-    write /sys/block/sdc/queue/iostats 0
-    write /sys/block/sdc/queue/nr_requests 256
-
-on boot
-    # boot perf. tune
-    write /dev/cpuctl/rt/cpu.uclamp.min 100
-    write /dev/cpuctl/rt/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/system-background/cpu.uclamp.min 100
-    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/foreground/cpu.uclamp.min 100
-    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/foreground_window/cpu.uclamp.min 100
-    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/top-app/cpu.uclamp.min 100
-    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/background/cpu.uclamp.min 100
-    write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 1
-
 on property:sys.boot_completed=1
-    write /sys/block/mmcblk0/queue/nr_requests 64
-    write /sys/block/sdc/queue/nr_requests 64
-
-    # UFS
-    write /sys/devices/platform/soc/112b0000.ufshci/clkgate_enable 1
+    # restore boot perf. tune
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedutil"
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor "schedutil"
 
     # F2FS
+    write /dev/sys/block/by-name/userdata/queue/read_ahead_kb 128
     write /dev/sys/fs/by-name/userdata/data_io_flag 8
     write /dev/sys/fs/by-name/userdata/node_io_flag 8
     write /dev/sys/fs/by-name/userdata/max_io_bytes 524288
@@ -127,84 +95,31 @@ on property:sys.boot_completed=1
 
     # Block
     write /dev/sys/block/by-name/rootdisk/queue/iostats 1
+    write /dev/sys/block/by-name/rootdisk/queue/read_ahead_kb 128
     write /dev/sys/block/by-name/rootdisk/queue/nr_requests 128
     write /dev/sys/block/by-name/rootdisk/queue/rq_affinity 2
 
-    # zram
+    # UFS
+    write /sys/devices/platform/soc/112b0000.ufshci/clkgate_enable 1
+
+    # zRAM
     swapon_all /vendor/etc/fstab.enableswap
 
     # Adjust watermark level
     write /proc/sys/vm/watermark_scale_factor 200
 
-    # Back to default VM settings
-    write /proc/sys/vm/dirty_expire_centisecs 3000
-    write /proc/sys/vm/dirty_background_ratio 10
+    # Set VM settings
+    write /proc/sys/vm/dirty_expire_centisecs 200
+    write /proc/sys/vm/dirty_background_ratio 5
 
-    # restore boot perf. tune
-    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedutil"
-    write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor "schedutil"
-
-    # Utilization Clamping
-    # Tuning
-    write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
-    write /proc/sys/kernel/sched_util_clamp_min 128
-
-    # rt
-    write /dev/cpuctl/rt/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/rt/cpu.uclamp.max max
-    write /dev/cpuctl/rt/cpu.uclamp.min 0
-    write /dev/cpuctl/rt/cpu.shares 20480
-
-    # system
-    write /dev/cpuctl/system/cpu.shares 20480
-
-    # system-background
-    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
-    write /dev/cpuctl/system-background/cpu.uclamp.max 50
-    write /dev/cpuctl/system-background/cpu.uclamp.min 0
-    write /dev/cpuctl/system-background/cpu.shares 1024
-
-    # background
-    write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0
-    write /dev/cpuctl/background/cpu.uclamp.max 50
-    write /dev/cpuctl/background/cpu.uclamp.min 0
-    write /dev/cpuctl/background/cpu.shares 1024
-
-    # foreground
-    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/foreground/cpu.uclamp.max 80
-    write /dev/cpuctl/foreground/cpu.uclamp.min 0
-    write /dev/cpuctl/foreground/cpu.shares 20480
-
-    # foreground_window
-    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/foreground_window/cpu.uclamp.max 80
-    write /dev/cpuctl/foreground_window/cpu.uclamp.min 0
-    write /dev/cpuctl/foreground_window/cpu.shares 10240
-
-    # top-app
-    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/top-app/cpu.uclamp.max max
-    write /dev/cpuctl/top-app/cpu.uclamp.min 0
-    write /dev/cpuctl/top-app/cpu.shares 20480
-
-    # nnapi-hal
-    write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/nnapi-hal/cpu.uclamp.max max
-    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 90
-    write /dev/cpuctl/nnapi-hal/cpu.shares 20480
-
-    # camera-daemon
-    write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/camera-daemon/cpu.uclamp.max max
-    write /dev/cpuctl/camera-daemon/cpu.uclamp.min 70
-    write /dev/cpuctl/camera-daemon/cpu.shares 20480
-
-    # dex2oat
-    write /dev/cpuctl/dex2oat/cpu.uclamp.latency_sensitive 0
-    write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
-    write /dev/cpuctl/dex2oat/cpu.uclamp.min 0
-    write /dev/cpuctl/dex2oat/cpu.shares 512
+    # Setup final cpuset
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/foreground_window/cpus 0-6
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/camera-daemon/cpus 0-7
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
