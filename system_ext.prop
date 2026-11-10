@@ -16,6 +16,7 @@ ro.vendor.vodata_support=1
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
 # Wifi
+wifi.aware.interface=aware_data0
 wifi.direct.interface=p2p0
 wifi.interface=wlan0
 wifi.tethering.interface=ap0
