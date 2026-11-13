@@ -261,6 +261,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libnvram.so': blob_fixup()
         .add_needed('libbase_shim.so'),
 
+    'vendor/lib64/hw/mt6878/mapper.mediatek.so': blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V4-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
+        .sig_replace('e1 03 1f aa e3 03 15 2a 2a 53 00 94 bf 1a 00 71', 'e1 03 1f aa e3 03 15 2a 1f 20 03 d5 bf 1a 00 71'),
     'vendor/lib64/hw/mt6878/vendor.mediatek.hardware.pq_aidl-impl.so': blob_fixup()
         .add_needed('libui_shim.so')
         .replace_needed('libui.so', 'libui-v34.so')
