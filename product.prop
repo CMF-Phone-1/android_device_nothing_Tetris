@@ -56,6 +56,7 @@ mm.zram.maintenance.periodic_delay_seconds=86400
 mmd.zram.enabled=true
 mmd.zram.recompression.enabled=true
 mmd.zram.comp_algorithm=lz4
+mmd.zram.size=75%
 mmd.zram.writeback.device_size=2147483648
 mmd.zram.writeback.enabled=true
 mmd.zram.writeback.huge_idle.enabled=false
