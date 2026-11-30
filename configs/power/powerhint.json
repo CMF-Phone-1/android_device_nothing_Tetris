@@ -595,8 +595,8 @@
     {
       "Name": "ADPF_DEFAULT",
       "PID_On": true,
-      "PID_Po": 1.2,
-      "PID_Pu": 2.4,
+      "PID_Po": 3.5,
+      "PID_Pu": 1.0,
       "PID_I": 0.001,
       "PID_I_Init": 50,
       "PID_I_High": 150,
@@ -604,17 +604,17 @@
       "PID_Do": 250.0,
       "PID_Du": 0.0,
       "UclampMin_On": true,
-      "UclampMin_Init": 200,
+      "UclampMin_Init": 128,
       "UclampMin_High": 480,
       "UclampMin_Low": 0,
-      "UclampMin_LoadUp": 480,
-      "UclampMin_LoadReset": 260,
+      "UclampMin_LoadUp": 300,
+      "UclampMin_LoadReset": 128,
       "SamplingWindow_P": 1,
       "SamplingWindow_I": 10,
       "SamplingWindow_D": 1,
-      "StaleTimeFactor": 2.5,
+      "StaleTimeFactor": 5.0,
       "ReportingRateLimitNs": 8333333,
-      "TargetTimeFactor": 0.95
+      "TargetTimeFactor": 1.0
     },
     {
       "Name": "ADPF_GAME_MODE",
