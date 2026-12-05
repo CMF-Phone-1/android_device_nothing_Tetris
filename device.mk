@@ -189,9 +189,6 @@ PRODUCT_COPY_FILES += \
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
-# Kernel
-$(call inherit-product, device/nothing/Tetris-kernel/kernel.mk)
-
 # Keymint
 PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore_V3.xml
