@@ -1,0 +1,26 @@
+[
+  {
+    "type": "kernel",
+    "version": "6.1"
+  },
+  {
+    "repository": "android_device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr"
+  },
+  {
+    "repository": "android_hardware_mediatek",
+    "target_path": "hardware/mediatek"
+  },
+  {
+    "repository": "CMF-Phone-1/android_kernel_6.1_nothing_mt6878",
+    "target_path": "kernel/platform/kernel-6.1/vendor/nothing/mt6878"
+  },
+  {
+    "repository": "CMF-Phone-1/android_kernel_device_modules_6.1_nothing_mt6878",
+    "target_path": "kernel/platform/kernel-6.1/vendor/nothing/mt6878-device-modules"
+  },
+  {
+    "repository": "CMF-Phone-1/android_kernel_modules_nothing_mt6878",
+    "target_path": "kernel/platform/kernel-6.1/vendor/nothing/mt6878-modules"
+  }
+]
