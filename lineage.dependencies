@@ -1,0 +1,26 @@
+[
+  {
+    "type": "kernel",
+    "version": "6.1"
+  },
+  {
+    "repository": "android_device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr"
+  },
+  {
+    "repository": "android_hardware_mediatek",
+    "target_path": "hardware/mediatek"
+  },
+  {
+    "repository": "android_kernel_nothing_mt6878",
+    "target_path": "kernel/platform/kernel-6.1/vendor/nothing/mt6878"
+  },
+  {
+    "repository": "android_kernel_nothing_mt6878-device-modules",
+    "target_path": "kernel/platform/kernel-6.1/vendor/nothing/mt6878-device-modules"
+  },
+  {
+    "repository": "android_kernel_nothing_mt6878-modules",
+    "target_path": "kernel/platform/kernel-6.1/vendor/nothing/mt6878-modules"
+  }
+]
