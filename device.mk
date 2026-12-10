@@ -241,7 +241,7 @@ PRODUCT_PACKAGES += \
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power-service.lineage-libperfmgr \
-    vendor.mediatek.hardware.mtkpower@1.2-service.stub
+    vendor.mediatek.hardware.mtkpower-service.stub
 
 PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
