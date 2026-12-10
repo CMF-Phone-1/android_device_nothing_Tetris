@@ -40,8 +40,7 @@ $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_
 PRODUCT_PACKAGES += \
     android.hardware.audio.effect@7.0-impl \
     android.hardware.audio.service.mediatek \
-    android.hardware.bluetooth.audio-impl-mediatek-hidl \
-    android.hardware.soundtrigger@2.3-impl
+    android.hardware.bluetooth.audio-impl-mediatek-hidl
 
 PRODUCT_PACKAGES += \
     audio.primary.default \
