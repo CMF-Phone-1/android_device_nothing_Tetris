@@ -84,12 +84,6 @@ TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2400
 
 # Camera
-PRODUCT_PACKAGES += \
-    libcamera_metadata_shim \
-    libmtk_cam_shim_Tetris \
-    libprocessgroup_shim \
-    vendor.mediatek.hardware.lbs@1.0.vendor
-
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.concurrent.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.concurrent.xml \
     frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
@@ -100,8 +94,7 @@ PRODUCT_COPY_FILES += \
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.memtrack-service.mediatek \
-    libui_shim
+    android.hardware.memtrack-service.mediatek
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.faketouch.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.faketouch.xml \
@@ -192,10 +185,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
 
-# Lights
-PRODUCT_PACKAGES += \
-    vendor.mediatek.hardware.lbs@1.0.vendor
-
 # LiveDisplay
 PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.sysfs
@@ -209,7 +198,6 @@ PRODUCT_SYSTEM_PROPERTIES += \
 
 # Media
 PRODUCT_PACKAGES += \
-    android.hardware.media.bufferpool2-V2-ndk.vendor \
     libstagefright_aidl_bufferpool2.vendor
 
 PRODUCT_COPY_FILES += \
@@ -269,8 +257,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
-    libpowerhalwrap_vendor \
-    libmtkperf_client
+    libpowerhalwrap_vendor
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
