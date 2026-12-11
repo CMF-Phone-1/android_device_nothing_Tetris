@@ -120,9 +120,9 @@ debug.graphics.game_default_frame_rate.disabled=true
 debug.sf.auto_latch_unsignaled=1
 debug.sf.disable_backpressure=1
 debug.sf.early.app.duration=20000000
-debug.sf.early.sf.duration=27600000
+debug.sf.early.sf.duration=15600000
 debug.sf.earlyGl.app.duration=20000000
-debug.sf.earlyGl.sf.duration=27600000
+debug.sf.earlyGl.sf.duration=15600000
 debug.sf.enable_adpf_cpu_hint=true
 debug.sf.enable_gl_backpressure=0
 debug.sf.enable_hwc_vds=0
@@ -331,6 +331,7 @@ ro.vendor.mediatek.version.release=alps-mp-u0.mp1.rc-V6.4_nothing.u0mp1rc.k6989v
 ro.vendor.mgk_name=mgk_64_k61
 ro.vendor.mgvi_name=mgvi_64_64only_ww_armv82
 ro.vendor.mml.mtk_mml_support=1
+vendor.debug.hwc.mdp_support_decompress=0
 
 # Media
 media.c2.dmabuf.padding=3072
