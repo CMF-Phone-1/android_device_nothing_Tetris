@@ -18,6 +18,13 @@ ro.vendor.vodata_support=1
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
+# NTF
+ro.build.nothing.feature.base=0xe24800001004458438124a040106b4247b97ffL
+ro.build.nothing.feature.diff.device.Tetris=0x240004030440818012cf3b13f4d02250c401c0L
+ro.build.nothing.feature.diff.product.TetrisEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.TetrisIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.TetrisTUR=0x20000000000000000000000000L
+
 # Wifi
 wifi.aware.interface=aware_data0
 wifi.direct.interface=p2p0
